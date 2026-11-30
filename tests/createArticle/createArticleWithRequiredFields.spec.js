@@ -13,13 +13,23 @@ test.beforeEach(async ({ page }) => {
   article = generateNewArticleData(1);
   const user = generateNewUserData();
 
-  await signUpUser(page, user);
+  await test.step(`Sign up a new user`, async () => {
+    await signUpUser(page, user);
+  });
 });
 
 test('Create an article with required fields', async ({ page }) => {
-  await createNewArticle(page, article);
+  await test.step(`Create the article`, async () => {
+    await createNewArticle(page, article);
+  });
 
-  await viewArticlePage.assertArticleTitleIsVisible(article.title);
-  await viewArticlePage.assertArticleTextIsVisible(article.text);
-  await viewArticlePage.assertArticleTagIsVisible(article.tags[0]);
+  await test.step(`Check the article title`, async () => {
+    await viewArticlePage.assertArticleTitleIsVisible(article.title);
+  });
+  await test.step(`Check the article text`, async () => {
+    await viewArticlePage.assertArticleTextIsVisible(article.text);
+  });
+  await test.step(`Check the tag is shown`, async () => {
+    await viewArticlePage.assertArticleTagIsVisible(article.tags[0]);
+  });
 });

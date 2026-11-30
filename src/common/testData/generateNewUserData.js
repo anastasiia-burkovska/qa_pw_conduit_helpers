@@ -1,8 +1,11 @@
 import { faker } from '@faker-js/faker';
 
 export function generateNewUserData() {
+  const firstName = faker.person.firstName();
+  const lastName = faker.person.lastName().replaceAll("'", '');
+
   const user = {
-    username: `${faker.person.firstName()}_${faker.person.lastName()}`,
+    username: `${firstName}_${lastName}`,
     email: faker.internet.email(),
     password: faker.internet.password(),
   };
